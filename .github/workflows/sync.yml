@@ -1,0 +1,25 @@
+name: Sync Mirror Repo
+
+on:
+  schedule:
+    # Menjalankan otomatis setiap 6 jam sekali
+    - cron: '0 */6 * * *'
+  workflow_dispatch: # Membuat tombol manual jika Anda ingin sync saat itu juga
+
+jobs:
+  git-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Git Sync Action
+        uses: wei/git-sync@v3
+        with:
+          # Alamat repo orang lain yang ingin Anda tiru
+          source_repo: "https://github.com/dhasap/dhanytv"
+          source_branch: "main" # atau master, sesuaikan dengan repo asal
+          
+          # Alamat repo Anda sendiri
+          destination_repo: "https://github.com/hatdnt/iptv"
+          destination_branch: "main"
+          
+          # Menggunakan token yang kita buat di langkah 3
+          destination_token: ${{ secrets.GH_TOKEN }}
